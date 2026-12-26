@@ -33,8 +33,12 @@ def transform_text(text):
 
     return " ".join(y)
 
-tfidf = pickle.load(open('vectorizer.pkl','rb'))
-model = pickle.load(open('model.pkl','rb'))
+from pathlib import Path
+
+BASE_DIR = Path(__file__).parent
+
+tfidf = pickle.load(open(BASE_DIR / 'vectorizer.pkl', 'rb'))
+model = pickle.load(open(BASE_DIR / 'model.pkl', 'rb'))
 
 st.title("Email/SMS Spam Classifier")
 

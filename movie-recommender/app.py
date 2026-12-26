@@ -5,7 +5,7 @@ import streamlit as st
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv('recommendations.csv', dtype=str, keep_default_na=False)
+    df = pd.read_csv(__file__.replace('app.py', 'recommendations.csv'), dtype=str, keep_default_na=False)
     return df.drop_duplicates('title').set_index('title')
 
 @st.cache_data(ttl=86400, show_spinner=False)

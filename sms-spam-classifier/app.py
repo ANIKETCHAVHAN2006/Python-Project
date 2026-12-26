@@ -46,6 +46,10 @@ input_sms = st.text_area("Enter the message")
 
 if st.button('Predict'):
 
+    if not input_sms.strip():
+        st.warning("Please enter a message")
+        st.stop()
+
     # 1. preprocess
     transformed_sms = transform_text(input_sms)
     # 2. vectorize

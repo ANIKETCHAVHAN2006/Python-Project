@@ -2,12 +2,13 @@ import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
+from pathlib import Path
 
 st.set_page_config(page_title="Bengaluru House Price Predictor", page_icon="🏠")
 
 @st.cache_resource
 def load_model():
-    return joblib.load("bangalore_price_model.joblib")
+    return joblib.load(Path(__file__).parent / "bangalore_price_model.joblib")
 
 model = load_model()
 encoder = model.named_steps["pre"].named_transformers_["cat"]

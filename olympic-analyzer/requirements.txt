@@ -1,0 +1,9 @@
+# Libraries the app needs. Streamlit Cloud installs these automatically.
+# Versions are pinned so a future release cannot silently break the app.
+streamlit==1.69.0
+pandas==3.1.2
+numpy==2.6.0
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==7.3.0
+scipy==1.18.1
